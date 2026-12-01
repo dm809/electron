@@ -25,6 +25,16 @@
     return getState() === CONSENT_ALL;
   }
 
+  /** YouTube, Google Ads/Analytics y contenido embebido en EE. UU. — solo con consentimiento. */
+  function hasExternalContentConsent() {
+    return getState() === CONSENT_ALL;
+  }
+
+  function dispatchConsentGranted() {
+    document.dispatchEvent(new CustomEvent('elektron:marketing-consent'));
+    document.dispatchEvent(new CustomEvent('elektron:external-content-consent'));
+  }
+
   function loadGoogleMarketing() {
     if (window.__elektronMarketingLoaded) return;
     const cfg = typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG : {};
@@ -46,8 +56,6 @@
     if (cfg.googleAnalyticsId) {
       window.gtag('config', cfg.googleAnalyticsId);
     }
-
-    document.dispatchEvent(new CustomEvent('elektron:marketing-consent'));
   }
 
   function hideBanner() {
@@ -71,6 +79,7 @@
     setState(CONSENT_ALL);
     hideBanner();
     loadGoogleMarketing();
+    dispatchConsentGranted();
   }
 
   function rejectAnalytics() {
@@ -102,6 +111,7 @@
     const state = getState();
     if (state === CONSENT_ALL) {
       loadGoogleMarketing();
+      dispatchConsentGranted();
       hideBanner();
     } else if (state === CONSENT_REJECT) {
       hideBanner();
@@ -113,6 +123,7 @@
   window.ElektronCookieConsent = {
     getState,
     hasMarketingConsent,
+    hasExternalContentConsent,
     acceptAll,
     rejectAnalytics,
     loadGoogleMarketing,

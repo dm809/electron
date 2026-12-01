@@ -104,6 +104,48 @@
     };
   }
 
+  function hasExternalContentConsent() {
+    return window.ElektronCookieConsent?.hasExternalContentConsent?.() === true;
+  }
+
+  function youtubeWatchUrl(videoId) {
+    return `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+  }
+
+  function embedConsentBlockHtml(videoId) {
+    const watch = videoId
+      ? youtubeWatchUrl(videoId)
+      : (SITE_CONFIG.youtubeUrl || SITE_CONFIG.youtubeChannel || '#');
+    const watchBtn = videoId || SITE_CONFIG.youtubeUrl
+      ? `<a class="btn btn--sm btn--ghost" href="${watch}" target="_blank" rel="noopener noreferrer">${t('embedConsentExternal')}</a>`
+      : '';
+    return `
+      <div class="embed-consent" role="group">
+        <p class="embed-consent__text">${t('embedConsentDesc')}</p>
+        <div class="embed-consent__actions">
+          <button type="button" class="btn btn--sm btn--primary" data-embed-consent-accept>${t('embedConsentAccept')}</button>
+          ${watchBtn}
+        </div>
+      </div>`;
+  }
+
+  function initEmbedConsentButtons() {
+    if (document.body.dataset.embedConsentBound === '1') return;
+    document.body.dataset.embedConsentBound = '1';
+    document.body.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-embed-consent-accept]');
+      if (!btn) return;
+      if (window.ElektronCookieConsent?.acceptAll) {
+        window.ElektronCookieConsent.acceptAll();
+      }
+    });
+  }
+
+  function refreshExternalEmbeds() {
+    renderIntroVideo();
+    renderGallery();
+  }
+
   function youtubeEmbedUrl(videoId, opts = {}) {
     const lang = youtubeCaptionLang(currentLang);
     const isDub = opts.dub || videoId === SITE_CONFIG.introVideo?.dubVideoId;
@@ -429,10 +471,22 @@
 
     section.hidden = false;
     const lang = youtubeCaptionLang(currentLang);
-    const thumb = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
     const useDubApi = introNeedsDubAudio(currentLang, videoId);
 
     if (shell) shell.classList.toggle('intro-video__shell--shorts', !!cfg.isShorts);
+
+    if (!hasExternalContentConsent()) {
+      destroyIntroPlayer();
+      if (bg) bg.style.backgroundImage = '';
+      playerEl.innerHTML = embedConsentBlockHtml(videoId);
+      introActiveLang = null;
+      introActiveVideoId = null;
+      introActiveMode = null;
+      renderIntroHighlights();
+      return;
+    }
+
+    const thumb = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
     if (bg) bg.style.backgroundImage = `url('${thumb}')`;
 
     if (
@@ -516,6 +570,12 @@
 
       if (type === 'youtube' && item.videoId) {
         const shortsClass = item.isShorts ? ' gallery__item--shorts' : '';
+        if (!hasExternalContentConsent()) {
+          return `
+      <div class="gallery__item gallery__item--youtube gallery__item--embed gallery__item--consent${shortsClass}">
+        ${embedConsentBlockHtml(item.videoId)}
+      </div>`;
+        }
         return `
       <div class="gallery__item gallery__item--youtube gallery__item--embed${shortsClass}">
         <iframe src="${youtubeEmbedUrl(item.videoId)}"
@@ -658,6 +718,7 @@
             email,
             message,
             'Privacidad': 'Aceptada',
+            'Consentimiento IP (RGPD)': 'Sí — usuario marcó la casilla',
             'Fecha': new Date().toLocaleString('es-ES'),
           }),
         });
@@ -793,6 +854,9 @@
       }
     });
   }
+
+  initEmbedConsentButtons();
+  document.addEventListener('elektron:external-content-consent', refreshExternalEmbeds);
 
   initBrand();
   initAdminSecret();

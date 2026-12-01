@@ -1058,6 +1058,38 @@ a.partner-card:hover .partner-card__logo img {
   display: block;
 }
 
+.embed-consent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 20px;
+  min-height: 200px;
+  text-align: center;
+  background: rgba(10, 14, 23, 0.85);
+  border-radius: var(--radius-sm);
+}
+
+.embed-consent__text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 36ch;
+}
+
+.embed-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.gallery__item--consent .embed-consent {
+  min-height: 280px;
+  height: 100%;
+}
+
 .intro-video__desc {
   color: var(--text-muted);
   margin-bottom: 0;

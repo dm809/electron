@@ -166,6 +166,7 @@
           name: review.name,
           rating: `${stars} (${review.rating}/5)`,
           message: review.text,
+          'Consentimiento IP (RGPD)': 'Sí — usuario marcó la casilla',
           'Дата': new Date().toLocaleString('es-ES'),
         }),
       });

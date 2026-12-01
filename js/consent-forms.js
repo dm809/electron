@@ -11,11 +11,12 @@
   function getConsentLabelHtml() {
     const lang = document.documentElement.lang || localStorage.getItem('site-lang') || 'es';
     const dict = typeof I18N !== 'undefined' ? (I18N[lang] || I18N.es || I18N.ru) : null;
-    const before = dict?.privacyConsentBefore || 'He leído y acepto la ';
     const linkText = dict?.privacyConsentLink || 'Política de Privacidad';
-    const after = dict?.privacyConsentAfter || '.';
+    const template = dict?.privacyConsentForm
+      || 'Autorizo el tratamiento de mis datos y mi dirección IP para gestionar la solicitud (FormSubmit; posible transferencia fuera del EEE). He leído la {link}.';
     const url = privacyUrl();
-    return `${before}<a href="${url}" target="_blank" rel="noopener noreferrer">${linkText}</a>${after}`;
+    const link = `<a href="${url}" target="_blank" rel="noopener noreferrer">${linkText}</a>`;
+    return template.replace(/\{link\}/g, link);
   }
 
   function wireForm(form) {
@@ -39,12 +40,7 @@
 
     const textEl = wrap.querySelector('.form-consent__text');
     if (textEl) {
-      if (textEl.dataset.consentExact === '1') {
-        const url = privacyUrl();
-        textEl.innerHTML = `He leído y acepto la <a href="${url}" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>`;
-      } else {
-        textEl.innerHTML = getConsentLabelHtml();
-      }
+      textEl.innerHTML = getConsentLabelHtml();
     }
 
     const checkbox = wrap.querySelector('.privacy-consent-checkbox');
@@ -66,11 +62,6 @@
 
   function refreshLabels() {
     document.querySelectorAll('form[data-requires-privacy] .form-consent__text').forEach((el) => {
-      if (el.dataset.consentExact === '1') {
-        const url = privacyUrl();
-        el.innerHTML = `He leído y acepto la <a href="${url}" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>`;
-        return;
-      }
       el.innerHTML = getConsentLabelHtml();
     });
   }

@@ -6,7 +6,7 @@
 
 const SITE_CONFIG = {
   /** Меняйте при каждом деплое — мобильные браузеры подтягивают новую версию */
-  siteBuild: 68,
+  siteBuild: 69,
 
   brandName: 'ELEKTRON',
   ownerName: 'Dmytro Hordiienko',
