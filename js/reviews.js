@@ -89,7 +89,10 @@
     const list = document.getElementById('reviews-list');
     if (!list) return;
 
-    if (!all.length) return;
+    if (!all.length) {
+      list.innerHTML = `<p class="reviews__empty">${escapeHtml(getT('reviewsEmpty'))}</p>`;
+      return;
+    }
 
     list.innerHTML = all.map((r) => renderReviewCard(r)).join('');
   }
