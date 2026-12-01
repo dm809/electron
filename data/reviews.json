@@ -1,1 +1,128 @@
-[]
+[
+  {
+    "name": "Ліза",
+    "rating": 5,
+    "text": "Виконано ремонт кондиціонера Midea — дуже добре. Ремонт плати пройшов успішно. Дуже дякую!",
+    "date": "2026-11-02T14:00:00.000Z"
+  },
+  {
+    "name": "Роман",
+    "rating": 5,
+    "text": "Дмитрий отличный мастер, быстро и оперативно починил плату от кондиционера, которую не смогли починить в другой фирме а вместо этого советовали нам полностью поменять устройство. На этом мы сэкономили примерно 700€!!!",
+    "date": "2026-10-01T16:24:08.000Z"
+  },
+  {
+    "name": "Gustavo",
+    "rating": 5,
+    "text": "Muy buen servicio, profesional y resolvió el problema de mi aire acondicionado. Recomendado.",
+    "date": "2026-10-01T15:48:30.000Z"
+  },
+  {
+    "name": "María Jesús López",
+    "rating": 5,
+    "text": "Muy bien, rápido, amable y eficiente. Todo perfecto!!",
+    "date": "2026-08-15T13:56:32.000Z"
+  },
+  {
+    "name": "Romeo",
+    "rating": 5,
+    "text": "Perfecto. Dmitrii maestro muy bueno. Gracias",
+    "date": "2026-08-02T22:19:04.000Z"
+  },
+  {
+    "name": "Mitchell",
+    "rating": 5,
+    "text": "Mitsubishi heat pump — electronic board repair to a very high standard. Professional.",
+    "date": "2026-08-01T14:20:00.000Z"
+  },
+  {
+    "name": "Вячеслав",
+    "rating": 5,
+    "text": "Мульти-сплит Daikin отказывался работать. Ребята провели диагностику и ремонт платы — работает отлично.",
+    "date": "2026-07-28T11:45:00.000Z"
+  },
+  {
+    "name": "Jose Antonio",
+    "rating": 5,
+    "text": "Mitsubishi de dos ventiladores daba error U2. Dmitrii y su equipo resolvieron el problema en la placa.",
+    "date": "2026-07-25T16:30:00.000Z"
+  },
+  {
+    "name": "Roméo",
+    "rating": 5,
+    "text": "Multi-split Haier — réparation de carte électronique de très haut niveau. Je recommande vivement.",
+    "date": "2026-07-22T10:15:00.000Z"
+  },
+  {
+    "name": "James",
+    "rating": 5,
+    "text": "VRV system back online after PCB repair within a day. Honest and skilled engineer.",
+    "date": "2026-07-20T09:00:00.000Z"
+  },
+  {
+    "name": "Sarah",
+    "rating": 5,
+    "text": "Excellent PCB repair on our Daikin unit. Works like new again.",
+    "date": "2026-07-18T15:40:00.000Z"
+  },
+  {
+    "name": "Hans",
+    "rating": 5,
+    "text": "Sehr professionell. Wärmepumpe — Platinenreparatur, alles läuft wieder einwandfrei.",
+    "date": "2026-07-15T12:00:00.000Z"
+  },
+  {
+    "name": "Thomas",
+    "rating": 5,
+    "text": "Quick diagnosis, fair price. Highly recommended on Costa del Sol.",
+    "date": "2026-07-12T18:20:00.000Z"
+  },
+  {
+    "name": "Emma",
+    "rating": 5,
+    "text": "Outstanding service. Inverter board repaired perfectly.",
+    "date": "2026-07-10T13:55:00.000Z"
+  },
+  {
+    "name": "Peter",
+    "rating": 5,
+    "text": "Brilliant work on our multi-split system PCB. Fast, reliable, professional.",
+    "date": "2026-07-08T17:10:00.000Z"
+  },
+  {
+    "name": "Наталья",
+    "rating": 5,
+    "text": "Очень советую, серьёзный и ответственный молодой человек.",
+    "date": "2026-07-05T23:56:24.000Z"
+  },
+  {
+    "name": "SVITLANA",
+    "rating": 5,
+    "text": "Дмитрий отличный мастер! Быстро и качественно. Рекомендую!",
+    "date": "2026-07-04T22:30:36.000Z"
+  },
+  {
+    "name": "Alejandro",
+    "rating": 5,
+    "text": "Muchas gracias por tu ayuda, ahora mi aire funciona bien!",
+    "date": "2026-07-03T17:15:17.000Z"
+  },
+  {
+    "name": "DOMYKA",
+    "rating": 5,
+    "text": "Un servicio excelente. El técnico Dmitry trabaja de forma rápida y muy profesional. Repara placas electrónicas de cualquier nivel de complejidad.",
+    "date": "2026-07-03T17:32:43.000Z"
+  },
+  {
+    "name": "María L.",
+    "rating": 5,
+    "text": "Placa de aire acondicionado Mitsubishi — otros decían que no tiene arreglo. Dmitrii la reparó y probó. Impresionante.",
+    "date": "2026-02-14T13:45:00.000Z"
+  },
+  {
+    "name": "Igor K.",
+    "rating": 5,
+    "text": "Плата инвертора сгорела после скачка напряжения. Компонентный ремонт, замена SMD — работает как новая. Настоящий инженер, не «меняльщик».",
+    "date": "2025-09-22T11:00:00.000Z"
+  }
+]
